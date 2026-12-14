@@ -18,7 +18,24 @@ const listingSchema = new Schema({
         type: Number
     },
     location: {
-        type: String
+            type: String,
+            required: true,
+            trim: true,
+    },
+    address: {
+        type: String,
+        trim: true,
+    },
+    geometry: {
+        type: {
+            type: String,
+            enum: ["Point"],
+            required: true,
+        },
+        coordinates: {
+            type: [Number],
+            required: true,
+        },
     },
     country: {
         type: String
@@ -37,6 +54,8 @@ const listingSchema = new Schema({
         ref:"User",
     },
 });
+
+listingSchema.index({geometry: "2dsphere"});
 
 listingSchema.post('findOneAndDelete', async (listing) => {
     if(listing) {
